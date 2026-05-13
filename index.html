@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess Game</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Auth Screen -->
+      <div id="authScreen" class="screen">
+        <div class="auth-container">
+          <h1 class="logo">♟ CHESS</h1>
+          <div class="auth-tabs">
+            <button id="loginTab" class="auth-tab active" data-tab="login">Login</button>
+            <button id="registerTab" class="auth-tab" data-tab="register">Register</button>
+          </div>
+
+          <form id="authForm" class="auth-form" data-mode="login">
+            <input type="text" id="username" placeholder="Username" class="auth-input" required autocomplete="off" />
+            <input type="password" id="password" placeholder="Password" class="auth-input" required autocomplete="off" />
+            <button type="submit" class="auth-button"><span id="authButtonText">Login</span></button>
+          </form>
+          <p id="authError" class="error-message"></p>
+        </div>
+      </div>
+
+      <!-- Dashboard Screen -->
+      <div id="dashboardScreen" class="screen hidden">
+        <div class="dashboard-container">
+          <header class="dashboard-header">
+            <h1>♟ CHESS</h1>
+            <div class="user-info">
+              <span id="currentUsername"></span>
+              <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+          </header>
+
+          <main class="dashboard-main">
+            <section class="dashboard-section">
+              <h2>Start a New Match</h2>
+              <div class="lobby-actions">
+                <button id="createMatchBtn" class="action-button primary">Create Match</button>
+                <p class="info-text">Create a match and wait for an opponent to join</p>
+              </div>
+            </section>
+
+            <section class="dashboard-section">
+              <h2>Available Matches</h2>
+              <div id="matchesList" class="matches-list">
+                <p class="empty-state">Loading available matches...</p>
+              </div>
+            </section>
+
+            <section class="dashboard-section">
+              <h2>My Matches</h2>
+              <div id="myMatches" class="matches-list">
+                <p class="empty-state">No active matches</p>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="gameScreen" class="screen hidden">
+        <div class="game-container">
+          <header class="game-header">
+            <h1>♟ CHESS</h1>
+            <div class="game-info">
+              <div class="player-info">
+                <span class="player-color" id="whitePlayer">White</span>
+              </div>
+              <div class="turn-indicator" id="turnIndicator">
+                <span id="currentTurnDisplay"></span>
+              </div>
+              <div class="player-info">
+                <span class="player-color" id="blackPlayer">Black</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="game-content">
+            <div class="board-section">
+              <div id="chessBoard" class="chess-board"></div>
+              <div id="moveHistory" class="move-history">
+                <h3>Moves</h3>
+                <div id="movesList" class="moves-list"></div>
+              </div>
+            </div>
+
+            <div class="game-controls">
+              <div id="selectedSquareInfo" class="square-info hidden">
+                <p>Selected: <span id="selectedSquare"></span></p>
+                <div id="validMovesList" class="valid-moves-list"></div>
+              </div>
+
+              <div class="control-buttons">
+                <button id="resignBtn" class="control-button danger">Resign</button>
+                <button id="drawBtn" class="control-button secondary">Offer Draw</button>
+                <button id="backToDashboardBtn" class="control-button secondary">Back</button>
+              </div>
+
+              <div id="gameStatus" class="game-status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waiting Screen -->
+      <div id="waitingScreen" class="screen hidden">
+        <div class="waiting-container">
+          <div class="spinner"></div>
+          <h2 id="waitingMessage">Waiting for opponent to join...</h2>
+          <button id="cancelWaitBtn" class="cancel-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
